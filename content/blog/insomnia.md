@@ -1,6 +1,6 @@
 # Insomnia: Effortless API Design and Testing
 
-> *Design and debug APIs like a human, not a robot.*
+> Design and debug APIs like a human, not a robot.
 
 In a world of automation and robotisation of everything, this is a slogan that stands out. But mostly because it's confusing. it seems to refer to the easy UI workflow and the lack of any technical knowledge requirement.
 
@@ -55,34 +55,17 @@ As an example:
 So here we have two different applications (pet and user) running on two different environments (test and dev). Easiest option here is to define an environment called the Petstore and store the base_url here.
 
 > Petstore environment:
-
-> 
-
 > - base_url: <http://petstore>
-
 > - petapp: pet
-
 > - userapp: user
 
-> 
 
 After defining the parts of the url that will always remain the some regardless of where you are working, you can start defining subenvironments. Defining subenvironments isn't a must by any means. But as the application grows in complexity, the use of this seperate definitions will aid you in testing and using the API calls.
 
 > Environment Test Environment
-
-> 
-
 > - base_env: test.io
-
-> 
-
 > Environment Test Environment
-
-> 
-
 > - base_env: dev.io
-
-> 
 
 Using the main environment and subenvironment option allows the user to quickly switch between the stages of development and should anything change with the information have a central place of change.
 
