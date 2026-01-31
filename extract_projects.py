@@ -1,30 +1,30 @@
 import os
 import re
 
-project_dir = "content/projects"
+projects_dir = "content/projects"
 projects = []
 
-for filename in os.listdir(project_dir):
+for filename in os.listdir(projects_dir):
     if filename.endswith(".md"):
-        filepath = os.path.join(project_dir, filename)
+        filepath = os.path.join(projects_dir, filename)
         with open(filepath, "r", encoding="utf-8") as f:
             content = f.read()
-            # Extract frontmatter
-            match = re.search(r'---\s*\ntitle:\s*(.*?)\s*\ndescription:\s*(.*?)\s*\n---', content, re.DOTALL)
+            # Extract title from first h1 header
+            match = re.search(r'^#\s+(.+)$', content, re.MULTILINE)
             if match:
                 title = match.group(1).strip()
-                description = match.group(2).strip()
                 # Create URL-friendly filename without .md
                 url_name = filename[:-3]
                 projects.append({
                     'title': title,
-                    'description': description,
                     'url': url_name
                 })
 
+# Sort alphabetically by title
+projects.sort(key=lambda x: x['title'])
+
 # Generate projects.md content
-content = """
-# Projects
+content = """# Projects
 
 """
 

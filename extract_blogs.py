@@ -1,6 +1,5 @@
 import os
 import re
-from datetime import datetime
 
 blog_dir = "content/blog"
 blogs = []
@@ -10,31 +9,27 @@ for filename in os.listdir(blog_dir):
         filepath = os.path.join(blog_dir, filename)
         with open(filepath, "r", encoding="utf-8") as f:
             content = f.read()
-            # Extract frontmatter
-            match = re.search(r'---\s*\ntitle:\s*["\'](.*?)["\']\s*\ndescription:.*?\npubDate:\s*["\'](.*?)["\']', content, re.DOTALL)
+            # Extract title from first h1 header
+            match = re.search(r'^#\s+(.+)$', content, re.MULTILINE)
             if match:
-                title = match.group(1)
-                pub_date = match.group(2)
+                title = match.group(1).strip()
                 # Create URL-friendly filename without .md
                 url_name = filename[:-3]
                 blogs.append({
                     'title': title,
-                    'date': pub_date,
-                    'url': url_name,
-                    'datetime': datetime.strptime(pub_date, '%Y-%m-%d')
+                    'url': url_name
                 })
 
-# Sort by date (newest first)
-blogs.sort(key=lambda x: x['datetime'], reverse=True)
+# Sort alphabetically by title
+blogs.sort(key=lambda x: x['title'])
 
 # Generate blog.md content
-content = """
-# Blog Posts
+content = """# Blog Posts
 
 """
 
 for i, blog in enumerate(blogs, 1):
-    content += f"{i}. [{blog['title']}](/blog/{blog['url']}.html) - {blog['date']}\n"
+    content += f"{i}. [{blog['title']}](/blog/{blog['url']}.html)\n"
 
 # Write to blog.md
 with open("content/blog.md", "w", encoding="utf-8") as f:
