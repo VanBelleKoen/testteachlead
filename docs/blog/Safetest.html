@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Safetest: Netflix's Next-Gen UI Testing Framework</title>
     <link href="/index.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
   </head>
 
   <body>
@@ -22,21 +25,17 @@ Safetest excels in providing comprehensive testing capabilities by combining the
 Playwright is renowned for its ability to automate browser interactions across various browsers and devices. Safetest leverages this to simulate real user scenarios, like clicking buttons, filling forms, and navigating through your application. This allows you to test the full user journey and ensure your UI responds as expected.</h3><h3>Jest/Vitest's Familiar Testing Structure:
 Jest and Vitest are popular testing frameworks that offer a clear and structured way to write and organize tests. Safetest integrates with these frameworks, so you can use their familiar syntax and assertions while harnessing Playwright's capabilities. This creates a seamless workflow for developers who are already accustomed to either Jest or Vitest.</h3><p>By merging these two powerful tools, Safetest empowers you to write tests that cover a wide spectrum:</p><ul><li><b>Functional Testing:</b> Verify that your application's features and user flows work correctly.</li></ul><p>- <b>End-to-End Testing:</b> Simulate complete user journeys to ensure seamless interactions across different pages or components. Visual Regression Testing: Capture screenshots of your UI and compare them to baseline images to detect unintended visual changes.</p><h3>Framework Agnostic: Versatility for Your Projects
 One of Safetest's key strengths is its versatility. While it's initially designed with React in mind, it's not confined to a single framework. Here's how it achieves this:</h3><ul><li><b>Adaptable Setup:</b> Safetest's setup process can be tailored to work with different frameworks. Whether you're using Vue, Svelte, Angular, or Next.js, you can configure Safetest to integrate seamlessly with your chosen technology.</li></ul><ul><li><b>Framework-Specific Adapters:</b> Safetest provides adapters that bridge the gap between its core functionalities and the specific requirements of different frameworks. This ensures that you can leverage Safetest's features regardless of your tech stack. This framework-agnostic approach is a significant advantage in the ever-evolving web development landscape. It allows you to adopt Safetest without being tied to a particular framework, giving you the freedom to choose the technologies that best suit your project's needs.</li></ul><h3>Screenshot Diffing and Reporting: Visualizing Your Success
-Visual regressions, where unintended changes occur in your UI's appearance, can be subtle yet impactful. Safetest makes it easy to catch these regressions with its screenshot diffing feature. You can capture screenshots of your UI at various stages and automatically compare them to reference images.</h3><p>In addition, Safetest's reporting capabilities provide you with detailed insights into your test results. You get clear information about which tests passed, failed, or are pending, along with relevant error messages. This helps you quickly identify and address issues in your code.</p><h3>Getting Started with Safetest: A Step-by-Step Guide</h3><p>Let's walk through the installation and setup process for React and Angular projects using Jest:</p><p><b>Step 1: Install Safetest</b></p><pre><code>bash
-npm install --save-dev safetest
-</code></pre><p><b>Step 2: Add Run Command</b></p><p>Modify your <code>package.json</code> with the appropriate script.</p><p>For React:</p><pre><code>json
-"safetest": "OPT_URL=${TARGET_URL:-http://localhost:3000} react-scripts 
+Visual regressions, where unintended changes occur in your UI's appearance, can be subtle yet impactful. Safetest makes it easy to catch these regressions with its screenshot diffing feature. You can capture screenshots of your UI at various stages and automatically compare them to reference images.</h3><p>In addition, Safetest's reporting capabilities provide you with detailed insights into your test results. You get clear information about which tests passed, failed, or are pending, along with relevant error messages. This helps you quickly identify and address issues in your code.</p><h3>Getting Started with Safetest: A Step-by-Step Guide</h3><p>Let's walk through the installation and setup process for React and Angular projects using Jest:</p><p><b>Step 1: Install Safetest</b></p><pre><code class="language-bash">npm install --save-dev safetest
+</code></pre><p><b>Step 2: Add Run Command</b></p><p>Modify your <code>package.json</code> with the appropriate script.</p><p>For React:</p><pre><code class="language-json">"safetest": "OPT_URL=${TARGET_URL:-http://localhost:3000} react-scripts 
     --inspect test --runInBand 
     --testMatch 'glob-pattern/*.safetest.{j,t}s{,x}' 
     --setupFilesAfterEnv ./setup-safetest.js"
-</code></pre><p>For Angular:</p><pre><code>json
-"safetest": "OPT_URL=${OPT_URL:-http://localhost:4200} 
+</code></pre><p>For Angular:</p><pre><code class="language-json">"safetest": "OPT_URL=${OPT_URL:-http://localhost:4200} 
     node --inspect node_modules/.bin/jest --runInBand --bail=5 
     --testMatch 'glob-pattern/*.safetest.{j,t}s{,x}' 
     --setupFilesAfterEnv ./setup-safetest.js 
     --testTimeout=30000"
-</code></pre><p><b>Step 3: Create setup-safetest.js</b></p><pre><code>javascript
-const { setup } = require("safetest/setup");
+</code></pre><p><b>Step 3: Create setup-safetest.js</b></p><pre><code class="language-javascript">const { setup } = require("safetest/setup");
 setup({
     bootstrappedAt: require.resolve('./src/index.tsx')
 });

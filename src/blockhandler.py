@@ -132,12 +132,26 @@ def _heading_to_html(block):
 
 
 def _code_to_html(block):
-    """Convert a code block to HTML."""
+    """Convert a code block to HTML with language-specific syntax highlighting."""
     from htmlnode import ParentNode, LeafNode
+    # Extract language identifier from ```language
+    first_line = block.split("\n")[0]
+    language = first_line[3:].strip()  # Remove ``` and get language
+    
+    # Extract code content
     code_text = block[3:-3]
     if code_text.startswith("\n"):
         code_text = code_text[1:]
-    code_node = LeafNode("code", code_text)
+    
+    # Remove language identifier from code text if it's on the first line
+    if language and code_text.startswith(language):
+        code_text = code_text[len(language):]
+        if code_text.startswith("\n"):
+            code_text = code_text[1:]
+    
+    # Add language class for syntax highlighting
+    props = {"class": f"language-{language}"} if language else None
+    code_node = LeafNode("code", code_text, props)
     return ParentNode("pre", [code_node])
 
 
