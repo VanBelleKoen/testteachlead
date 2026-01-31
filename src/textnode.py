@@ -54,8 +54,11 @@ def split_nodes_delimiter(old_nodes, delimiter, text_type):
         
         parts = old_node.text.split(delimiter)
         
+        # If delimiters are unbalanced, treat them as regular text
         if len(parts) % 2 == 0:
-            raise ValueError(f"Invalid markdown: no closing delimiter found for '{delimiter}'")
+            # Unbalanced delimiters - just keep the original text
+            new_nodes.append(old_node)
+            continue
         
         for i, part in enumerate(parts):
             if part == "":

@@ -14,12 +14,38 @@ class BlockType(Enum):
 def markdown_to_blocks(markdown):
     """
     Split a markdown document into blocks.
-    Blocks are separated by double newlines.
+    Blocks are separated by double newlines, but code blocks are kept intact.
     Leading/trailing whitespace is stripped from each block.
     Empty blocks are removed.
     """
-    blocks = markdown.split("\n\n")
+    lines = markdown.split("\n")
+    blocks = []
+    current_block = []
+    in_code_block = False
     
+    for line in lines:
+        # Check if we're entering or exiting a code block
+        if line.strip().startswith("```"):
+            in_code_block = not in_code_block
+            current_block.append(line)
+        elif line.strip() == "" and not in_code_block:
+            # Empty line outside code block - potential block separator
+            if current_block:
+                # Check if next line is also empty (double newline)
+                blocks.append("\n".join(current_block))
+                current_block = []
+        else:
+            # Regular line or line inside code block
+            if not current_block and line.strip() == "":
+                # Skip leading empty lines
+                continue
+            current_block.append(line)
+    
+    # Add the last block if it exists
+    if current_block:
+        blocks.append("\n".join(current_block))
+    
+    # Strip and filter empty blocks
     result = []
     for block in blocks:
         stripped = block.strip()
@@ -53,7 +79,8 @@ def block_to_block_type(block):
     if all(line.startswith(">") for line in lines):
         return BlockType.QUOTE
     
-    if all(line.startswith("- ") for line in lines):
+    # Support both - and * for unordered lists
+    if all(line.startswith("- ") or line.startswith("* ") for line in lines):
         return BlockType.UNORDERED_LIST
     
     is_ordered = True
@@ -135,7 +162,13 @@ def _unordered_list_to_html(block):
     lines = block.split("\n")
     list_items = []
     for line in lines:
-        item_text = line[2:]
+        # Support both - and * prefixes
+        if line.startswith("- "):
+            item_text = line[2:]
+        elif line.startswith("* "):
+            item_text = line[2:]
+        else:
+            item_text = line
         children = text_to_children(item_text)
         list_items.append(ParentNode("li", children))
     return ParentNode("ul", list_items)

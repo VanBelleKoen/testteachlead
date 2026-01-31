@@ -1,0 +1,82 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How to Setup a Pre-request Script in Postman</title>
+    <link href="/index.css" rel="stylesheet" />
+  </head>
+
+  <body>
+    <nav class="site-nav">
+      <div class="nav-container">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/blog.html" class="nav-link">Blogs</a>
+        <a href="/projects.html" class="nav-link">Projects</a>
+        <a href="/contact" class="nav-link">Contact</a>
+      </div>
+    </nav>
+    <article><div><h1>How to Setup a Pre-request Script in Postman</h1><p>We all know Postman as an API 'developement|testing' tool, specifically designed for developers. I have seen developers use the environment and global variables feature. Yet we all seem to ignore the possibility to write Pre-Request scripts. The documentation is unclear or too complicated. And I agree, the docs on fully fledged Pre-Request scripts is lacking. So let’s fix that, shall we.</p><h2>How Does it Work?</h2><p>The Pre-Request Script tab in postman allows us to specify actions to be taken before the actually request, ranging from setting a certain variable or preforming a prior-call. Postman will execute any javascript written in that tab before anything else. Take note that this is an option on collection level and request level. So the order of execution must be taken into account. Collection Pre-Request Script – Request Pre-Request Script – The Actual Request</p><h2>To Business</h2><p>I’ll use the petstore swagger as an example. As the Pre-Request script will create (POST) a pet and use the actual call to GET the newly created pet back. The function to send a Request in the Script is the following:</p><p><code>pm.sendRequest(createRequest, (err, res) => {});</code></p><p>As you can see, I am referring to a variable in the function called createRequest. It is perfectly possible to specify everything you need inside the function itself, yet I find that this reduces the readability too much. So we have to declare a variable.</p><pre><code>const createRequest = {
+    url: 'https://petstore.swagger.io/v2/pet',
+    method: 'POST',
+    header: {
+        'content-type' : 'application/json'
+    },
+    body: {
+        mode : 'raw',
+        raw : JSON.stringify({
+            "id": 1,
+            "category": {
+                "id": 23,
+                "name": "Mammal"
+            },
+            "name": "Parpa",
+            "photoUrls": [
+                "string"
+            ],
+            "tags": [
+            {
+                "id": 0,
+                "name": "string"
+            }
+            ],
+            "status": "Dead"
+            })
+}};
+</code></pre><p>Few things to pay attention to here, it is required to specify the content-type in the header. The body has the same requirement, for which the property mode is used. The JSON.stringify is needed due to javascript. Else you will be sending an object and not a JSON.</p><h3>Maintainability</h3><p>In order to make the Script more maintenance, let's quickly add another variable.</p><pre><code>let petId = Math.floor(Math.random() * 100) + 1;
+pm.environment.set("petId", petId)
+</code></pre><p>This will allow us to call the petId in our const createRequest and in the following call.</p><p><code>GET https://petstore.swagger.io/v2/pet/{{petId}}</code></p><h3>The Full Code</h3><pre><code>let petId = Math.floor(Math.random() * 100) + 1;
+pm.environment.set("petId", petId)
+
+const createRequest = {
+    url: 'https://petstore.swagger.io/v2/pet',
+    method: 'POST',
+    header: { 
+        'content-type' : 'application/json'
+    },
+    body: {
+        mode : 'raw',
+        raw : JSON.stringify({
+            "id": petId,
+            "category": {
+                "id": 23,
+                "name": "Mammal"
+            },
+            "name": "Parpa",
+            "photoUrls": [
+                "string"
+            ],
+            "tags": [
+            {
+                "id": 0,
+                "name": "string"
+            }
+            ],
+            "status": "Dead"
+            })
+}};
+
+pm.sendRequest(createRequest, (err, res) => {});
+</code></pre><p><code>GET https://petstore.swagger.io/v2/pet/{{petId}}</code></p><p>Enjoy and happy testing</p><p>sources:</p><p>[Postman Documentation]( https://learning.getpostman.com/docs/postman/scripts/pre<i>request</i>scripts/)</p><p><a href=" https://gist.github.com/madebysid/b57985b0649d3407a7aa9de1bd327990">Helpful github link</a></p></div></article>
+  </body>
+</html>
