@@ -27,11 +27,13 @@ Playwright also offers debugging tools, but they lack the seamless integration a
 1. **Playwright Inspector**: Playwright provides an Inspector tool that allows developers to pause tests and inspect the current state of the application. While useful, it doesn't offer the same level of time travel capabilities as Cypress. In addition, there is a specific `BASH` command required to enable the inspector: `PWDEBUG=1 node my_script.js`. 
    
 2. **Console Logs and Tracing**: Playwright relies heavily on console logs and tracing for debugging. Developers need to manually add logging statements to their tests, which can be time-consuming and less intuitive compared to Cypress's automatic capturing of test states. This tracing has to be enabled and stopped using a line of code. Example code is below this paragraph. Another way to increase logging would be to add the verbose logging in playwright: `DEBUG=pw:api node my_script.js`
+   
 ```JAVASCRIPT
 await page.tracing.start({ screenshots: true, snapshots: true });
 await page.goto('https://example.com');
 await page.tracing.stop({ path: 'trace.zip' });
 ```
+
 3. **Video Recording**: Playwright supports video recording of test runs, which can be helpful. However, the lack of integrated time travel debugging makes it harder to correlate specific actions with the application's state at different points.
 
 ## Why Cypress is Better for Debugging
