@@ -7,8 +7,10 @@ blogs = []
 for filename in os.listdir(blog_dir):
     if filename.endswith(".md"):
         filepath = os.path.join(blog_dir, filename)
-        # Get file modification time
-        mtime = os.path.getmtime(filepath)
+        # Get file creation time (birthtime on macOS)
+        stat_info = os.stat(filepath)
+        # Use st_birthtime for creation time on macOS, fallback to st_ctime
+        ctime = getattr(stat_info, 'st_birthtime', stat_info.st_ctime)
         with open(filepath, "r", encoding="utf-8") as f:
             content = f.read()
             # Extract title from first h1 header
@@ -20,11 +22,11 @@ for filename in os.listdir(blog_dir):
                 blogs.append({
                     'title': title,
                     'url': url_name,
-                    'mtime': mtime
+                    'ctime': ctime
                 })
 
-# Sort by modification time (newest first)
-blogs.sort(key=lambda x: x['mtime'], reverse=True)
+# Sort by creation time (newest first)
+blogs.sort(key=lambda x: x['ctime'], reverse=True)
 
 # Generate blog.md content
 content = """# Blog Posts
