@@ -118,6 +118,7 @@ await page.route('**/api/user', async (route) => {
   await route.fulfill({ body: JSON.stringify({ name: 'testuser' }) });
 });
 ```
+
 Mocking API responses ensures tests run quickly and predictably, regardless of network conditions.
 
 ## Conclusion: Master the Concepts, Not Just the Tool

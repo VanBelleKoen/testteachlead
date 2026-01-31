@@ -9,7 +9,9 @@ Cypress provides an intuitive and developer-friendly debugging experience, lever
 1. **Interactive Test Runner**: Cypress's interactive test runner is a game-changer. As tests run, Cypress captures screenshots at each step and logs every action. This allows developers to hover over each command in the Command Log to see a snapshot of the application at that point. The interactive test runner is started with the following command: `npx cypress open`
 
 2. **Built-In Debugger**: Cypress's debugger is integrated seamlessly into the test runner. Developers can use `cy.debug()` to pause the test at any point, inspect the current state of the application, and step through code execution. This makes it incredibly easy to identify where things go wrong.
+   
 3. **Detailed Command Log**: The Command Log provides a comprehensive view of every command executed during the test. Developers can click on any command to see detailed information, including the state of the application before and after the action. This level of detail is invaluable for understanding the sequence of events that led to a test failure. If even that mountain of information proves insufficient, `cy.log()` allows developers to expand the printed information even more.
+   
 4. **Video and screenshot recordings**: While Cypress is remarkable at debugging while running the tests, let's not forget that cypress also endeavours to enable developers to debug the application without running the testing framework. This while using the multitude of videos and screenshots that Cypress can provide. The small size of these makes them perfect to add into a bug ticket.
 
 ### Test Replay for CI
