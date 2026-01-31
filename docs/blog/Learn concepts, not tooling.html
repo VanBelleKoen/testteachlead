@@ -67,7 +67,10 @@ A common pitfall in UI testing is dealing with elements that load asynchronously
 </code></pre><p>While Cypress automatically retries commands for a certain amount of time, Playwright offers more explicit control over waiting behavior. Understanding how and when to wait for elements is crucial. Here the tools differ in execution, but the concept remains the same. A good waiting strategy is vital for a strong test framework.</p><h2>API Mocking: Controlling Test Data
 Both tools support API mocking, which is essential for avoiding unreliable network calls during testing.</h2><h3>Cypress</h3><pre><code class="language-javascript">cy.intercept('GET', '/api/user', { fixture: 'user.json' }).as('getUser');
 cy.wait('@getUser');
-</code></pre><h3>Playwright</h3><p>```javascript await page.route('/api/user', async (route) => {   await route.fulfill({ body: JSON.stringify({ name: 'testuser' }) }); }); ``` Mocking API responses ensures tests run quickly and predictably, regardless of network conditions.</p><h2>Conclusion: Master the Concepts, Not Just the Tool
+</code></pre><h3>Playwright</h3><pre><code class="language-javascript">await page.route('**/api/user', async (route) => {
+  await route.fulfill({ body: JSON.stringify({ name: 'testuser' }) });
+});
+</code></pre><p>Mocking API responses ensures tests run quickly and predictably, regardless of network conditions.</p><h2>Conclusion: Master the Concepts, Not Just the Tool
 Cypress and Playwright have different learning curves, but the underlying testing concepts remain the same. If you focus on mastering these principles, switching tools becomes a minor adjustment rather than a complete overhaul.</h2><p>Instead of arguing about which tool is better, let’s invest in learning the strategies that make UI testing reliable, efficient, and maintainable. The tools will follow.</p></div></article>
   </body>
 </html>

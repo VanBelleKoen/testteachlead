@@ -87,8 +87,8 @@ def block_to_block_type(block):
         if all(c in "|-: " for c in separator) and "-" in separator:
             return BlockType.TABLE
     
-    # Support both - and * for unordered lists
-    if all(line.startswith("- ") or line.startswith("* ") for line in lines):
+    # Support both - and * for unordered lists (with optional leading whitespace)
+    if all(line.strip().startswith("- ") or line.strip().startswith("* ") for line in lines if line.strip()):
         return BlockType.UNORDERED_LIST
     
     is_ordered = True
@@ -224,13 +224,14 @@ def _unordered_list_to_html(block):
     lines = block.split("\n")
     list_items = []
     for line in lines:
-        # Support both - and * prefixes
-        if line.startswith("- "):
-            item_text = line[2:]
-        elif line.startswith("* "):
-            item_text = line[2:]
+        # Strip leading whitespace and support both - and * prefixes
+        stripped = line.strip()
+        if stripped.startswith("- "):
+            item_text = stripped[2:]
+        elif stripped.startswith("* "):
+            item_text = stripped[2:]
         else:
-            item_text = line
+            item_text = stripped
         children = text_to_children(item_text)
         list_items.append(ParentNode("li", children))
     return ParentNode("ul", list_items)
