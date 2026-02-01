@@ -1,7 +1,5 @@
 # Contact Me
 
-[< Back Home](/)
-
 <div style="display: flex; gap: 2rem; align-items: flex-start; margin: 2rem 0;">
   <img src="/images/profile_picture.jpeg" alt="Koen Van Belle" style="width: 200px; height: 200px; object-fit: cover; border-radius: 8px; flex-shrink: 0;" />
   <div>
