@@ -82,4 +82,5 @@ Moreover, Cypress Accessibility fosters a cultural shift within development team
 In conclusion, Cypress Accessibility has proven itself to be an indispensable tool for modern web development. By automating the accessibility validation process, providing real-time feedback, and fostering a proactive approach to inclusivity, this plugin empowers developers to create digital experiences that are both legally compliant and ethically sound. The experiment's results underscore the immense value that Cypress Accessibility brings to the table, making it a must-have for any development team committed to building a more inclusive and accessible digital world.
 
 ## Links
-[Deque](https://github.com/dequelabs/axe-core/blob/develop/doc/rule-descriptions.md)
+
+- [Deque](https://github.com/dequelabs/axe-core/blob/develop/doc/rule-descriptions.md)
