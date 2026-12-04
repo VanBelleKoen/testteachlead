@@ -36,7 +36,7 @@ It is as simple as adding a projectId into your cypress configuration and a smal
 In order to record the test results, Cypress requires two new parameters to be added: the --record and -- key. This would make your command look something like this: 
 
 ``` BASH
-npx cypress run --record --key a99b62b7-a128-4f2b-836d-7a42411d583c 
+npx cypress run --record --key <YOUR_RECORD_KEY> 
 ``` 
 
 After which, Cypress will run exactly as you're used to. It might take a bit more time, as it is recording and transferring all the records to the cypress cloud. And because it is mostly a command change, the integration in even the most basic pipeline is easy. 
